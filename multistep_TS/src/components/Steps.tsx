@@ -1,0 +1,29 @@
+import React from 'react'
+import './Steps.css'
+import { AiOutlineStar, AiOutlineUser } from 'react-icons/ai'
+import { FiSend } from 'react-icons/fi'
+
+type stepsProps = {
+    currentStep:number
+}
+
+const Steps = ({currentStep}:stepsProps) => {
+    return (
+        <div className='steps'>
+            <div className="step active">
+                <AiOutlineUser></AiOutlineUser>
+                <p>Indentificação</p>
+            </div>
+            <div className={`step ${currentStep>=1?"active":""}`}>
+                <AiOutlineStar></AiOutlineStar>
+                <p>Avaliação</p>
+            </div>
+            <div className={`step ${currentStep>=2?"active":""}`}>
+                <FiSend></FiSend>
+                <p>Envio</p>
+            </div>
+        </div>
+    )
+}
+
+export default Steps
